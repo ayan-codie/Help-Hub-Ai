@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HelpHub AI — Leaderboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f0ede6;
+      min-height: 100vh;
+      color: #1a1a1a;
+    }
+
+    /* HERO */
+    .hero {
+      margin: 24px 32px 0;
+      background: #1e2a26;
+      border-radius: 18px;
+      padding: 40px 40px 42px;
+    }
+    .hero-label {
+      font-size: 11px; letter-spacing: 0.12em;
+      color: #7a9a8e; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 42px; font-weight: 800; color: #fff;
+      line-height: 1.15; max-width: 680px; margin-bottom: 14px;
+    }
+    .hero p { font-size: 14px; color: #7a9a8e; line-height: 1.6; max-width: 520px; }
+
+    /* NAV */
+    nav {
+      padding: 14px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: #f0ede6;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px; color: #1a1a1a; text-decoration: none; }
+    .logo-icon { width: 34px; height: 34px; background: #1a9e75; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 15px; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link { font-size: 14px; color: #555; text-decoration: none; padding: 6px 16px; border-radius: 20px; }
+    .nav-link:hover { color: #1a1a1a; }
+    .nav-link.active { background: #1e2a26; color: #fff; }
+
+    /* MAIN GRID */
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 0 32px 48px;
+    }
+
+    /* CARDS */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 26px 26px 28px;
+      border: 1px solid rgba(0,0,0,0.07);
+    }
+    .card-label {
+      font-size: 10px; letter-spacing: 0.12em;
+      color: #1a9e75; text-transform: uppercase; font-weight: 600; margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 26px; font-weight: 700; color: #1a1a1a; margin-bottom: 24px;
+    }
+
+    /* RANKINGS */
+    .rank-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 0;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    .rank-item:first-child { border-top: none; padding-top: 0; }
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px; flex-shrink: 0; color: #fff;
+    }
+    .av-dark   { background: #2d3a36; }
+    .av-orange { background: #f97316; }
+    .rank-info { flex: 1; }
+    .rank-name { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+    .rank-skills { font-size: 13px; color: #888; }
+    .rank-stats { text-align: right; }
+    .rank-pct { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; }
+    .rank-contrib { font-size: 13px; color: #888; }
+
+    /* BADGE SYSTEM */
+    .badge-item {
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .badge-item:last-child { margin-bottom: 0; }
+    .badge-name { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+    .badge-tags { font-size: 13px; color: #888; margin-bottom: 12px; }
+
+    /* PROGRESS BAR */
+    .progress-track {
+      height: 7px; border-radius: 99px;
+      background: #e8e8e0; overflow: hidden; position: relative;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, #e8a020 0%, #3a7a50 60%, #1a9e75 100%);
+    }
+
+    @media (max-width: 768px) {
+      .hero { margin: 12px 16px 0; padding: 28px 20px; }
+      .hero h1 { font-size: 28px; }
+      nav { padding: 12px 16px; }
+      .main { grid-template-columns: 1fr; padding: 0 16px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">Leaderboard</div>
+    <h1>Recognize the people who keep the community moving.</h1>
+    <p>Trust score, contribution count, and badges create visible momentum for reliable helpers.</p>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a class="logo" href="#">
+      <div class="logo-icon">H</div>
+      HelpHub AI
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#">Dashboard</a>
+      <a class="nav-link" href="#">Explore</a>
+      <a class="nav-link active" href="#">Leaderboard</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOP HELPERS / RANKINGS -->
+    <div class="card">
+      <div class="card-label">Top Helpers</div>
+      <div class="card-title">Rankings</div>
+
+      <div class="rank-item">
+        <div class="avatar av-dark">HA</div>
+        <div class="rank-info">
+          <div class="rank-name">#2 Hassan Ali</div>
+          <div class="rank-skills">JavaScript, React, Git/GitHub</div>
+        </div>
+        <div class="rank-stats">
+          <div class="rank-pct">88%</div>
+          <div class="rank-contrib">24 contributions</div>
+        </div>
+      </div>
+
+      <div class="rank-item">
+        <div class="avatar av-orange">SN</div>
+        <div class="rank-info">
+          <div class="rank-name">#3 Sara Noor</div>
+          <div class="rank-skills">Python, Data Analysis</div>
+        </div>
+        <div class="rank-stats">
+          <div class="rank-pct">74%</div>
+          <div class="rank-contrib">11 contributions</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BADGE SYSTEM -->
+    <div class="card">
+      <div class="card-label">Badge System</div>
+      <div class="card-title">Trust and achievement</div>
+
+      <div class="badge-item">
+        <div class="progress-track" style="margin-bottom: 14px;">
+          <div class="progress-fill" style="width: 88%;"></div>
+        </div>
+        <div class="badge-name">Hassan Ali</div>
+        <div class="badge-tags">Code Rescuer &bull; Bug Hunter</div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: 88%;"></div>
+        </div>
+      </div>
+
+      <div class="badge-item">
+        <div class="badge-name">Sara Noor</div>
+        <div class="badge-tags">Community Voice</div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: 74%;"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HelpHub AI — Request Detail</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f0ede6;
+      min-height: 100vh;
+      color: #1a1a1a;
+    }
+
+    /* NAV */
+    nav {
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f0ede6;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px; color: #1a1a1a; text-decoration: none; }
+    .logo-icon { width: 34px; height: 34px; background: #1a9e75; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 15px; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link { font-size: 14px; color: #555; text-decoration: none; padding: 6px 16px; border-radius: 20px; }
+    .nav-link:hover { color: #1a1a1a; }
+    .nav-link.active { background: #1e2a26; color: #fff; }
+
+    /* HERO */
+    .hero {
+      margin: 16px 32px;
+      background: #1e2a26;
+      border-radius: 18px;
+      padding: 36px 40px 40px;
+    }
+    .hero-label {
+      font-size: 11px; letter-spacing: 0.1em;
+      color: #7a9a8e; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .hero-tags { display: flex; gap: 8px; margin-bottom: 18px; }
+    .htag {
+      font-size: 12px; padding: 4px 14px; border-radius: 20px; border: 1px solid;
+    }
+    .htag-career  { border-color: #5a7a9e; color: #a0c0e0; background: rgba(90,122,158,0.15); }
+    .htag-low     { border-color: #5a7a6e; color: #8ab8a8; background: rgba(90,122,110,0.15); }
+    .htag-solved  { color: #1a9e75; border-color: #1a9e75; background: rgba(26,158,117,0.12); font-weight: 500; }
+    .hero h1 { font-size: 42px; font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 14px; }
+    .hero p  { font-size: 14px; color: #7a9a8e; line-height: 1.6; max-width: 560px; }
+
+    /* MAIN LAYOUT */
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 20px;
+      padding: 20px 32px 48px;
+    }
+    .left-col { display: flex; flex-direction: column; gap: 16px; }
+
+    /* CARDS */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 26px;
+      border: 1px solid rgba(0,0,0,0.07);
+    }
+    .card-label {
+      font-size: 11px; letter-spacing: 0.1em;
+      color: #1a9e75; text-transform: uppercase; font-weight: 600; margin-bottom: 16px;
+    }
+
+    /* AI SUMMARY */
+    .ai-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .ai-avatar {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: #1a9e75; display: flex; align-items: center;
+      justify-content: center; color: white; font-weight: 700; font-size: 15px; flex-shrink: 0;
+    }
+    .ai-name { font-size: 14px; font-weight: 500; color: #1a1a1a; }
+    .ai-text { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 16px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      font-size: 13px; padding: 5px 14px; border-radius: 8px;
+      border: 1px solid #ddd; color: #333; background: #fafafa;
+    }
+
+    /* ACTIONS */
+    .actions-row { display: flex; align-items: center; gap: 16px; }
+    .btn-primary {
+      padding: 11px 24px; border-radius: 24px; border: none;
+      background: #1a9e75; color: white; font-size: 14px;
+      font-family: inherit; cursor: pointer; font-weight: 500;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: #158a65; }
+    .btn-ghost {
+      padding: 11px 20px; border-radius: 24px;
+      border: none; background: none; color: #1a1a1a;
+      font-size: 14px; font-family: inherit; cursor: pointer; font-weight: 500;
+    }
+    .btn-ghost:hover { text-decoration: underline; }
+
+    /* RIGHT COL */
+    .right-col { display: flex; flex-direction: column; gap: 16px; }
+
+    /* REQUESTER */
+    .requester-body { display: flex; align-items: center; gap: 14px; padding-top: 4px; }
+    .requester-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #d0e8e0; flex-shrink: 0;
+    }
+    .requester-nav { display: flex; gap: 6px; }
+    .req-nav-link {
+      font-size: 13px; color: #555; text-decoration: none; padding: 4px 10px; border-radius: 16px;
+    }
+    .req-nav-link:hover { background: #f0f0f0; color: #1a1a1a; }
+
+    /* HELPERS */
+    .helpers-title { font-size: 18px; font-weight: 700; color: #1a1a1a; margin-bottom: 20px; }
+    .helper-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-top: 1px solid rgba(0,0,0,0.06); }
+    .helper-item:first-of-type { border-top: none; padding-top: 0; }
+    .helper-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px; flex-shrink: 0;
+    }
+    .av-orange { background: #f97316; color: white; }
+    .av-red    { background: #ef4444; color: white; }
+    .helper-info { flex: 1; }
+    .helper-name { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+    .helper-skills { font-size: 13px; color: #888; }
+    .trust-badge {
+      font-size: 12px; font-weight: 500;
+      background: #f0f0f0; color: #555;
+      border-radius: 8px; padding: 5px 10px;
+      white-space: nowrap; text-align: center;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 12px 16px; }
+      .hero { margin: 12px 16px; padding: 28px 20px; }
+      .hero h1 { font-size: 28px; }
+      .main { grid-template-columns: 1fr; padding: 16px 16px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="#">
+      <div class="logo-icon">H</div>
+      HelpHub AI
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#">Dashboard</a>
+      <a class="nav-link active" href="#">Explore</a>
+      <a class="nav-link" href="#">Leaderboard</a>
+      <a class="nav-link" href="#">Notifications</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">Request Detail</div>
+    <div class="hero-tags">
+      <span class="htag htag-career">Career</span>
+      <span class="htag htag-low">Low</span>
+      <span class="htag htag-solved">Solved</span>
+    </div>
+    <h1>Need mock interview support for internship applications</h1>
+    <p>Applying to frontend internships and need someone to practice behavioral and technical interview questions with me.</p>
+  </div>
+
+  <div class="main">
+
+    <!-- LEFT -->
+    <div class="left-col">
+
+      <!-- AI Summary -->
+      <div class="card">
+        <div class="card-label">AI Summary</div>
+        <div class="ai-header">
+          <div class="ai-avatar">H</div>
+          <div class="ai-name">HelpHub AI</div>
+        </div>
+        <div class="ai-text">
+          This request is from a student preparing for frontend internship interviews. They need a peer or mentor to conduct mock sessions covering both behavioral questions (motivation, teamwork, conflict) and technical topics relevant to entry-level frontend interviews.
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Interview Prep</span>
+          <span class="skill-tag">Career</span>
+          <span class="skill-tag">Frontend</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="card">
+        <div class="card-label">Actions</div>
+        <div class="actions-row">
+          <button class="btn-primary">I can help</button>
+          <button class="btn-ghost">Mark as solved</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-col">
+
+      <!-- Requester -->
+      <div class="card">
+        <div class="card-label">Requester</div>
+        <div class="requester-body">
+          <div class="requester-avatar"></div>
+          <div class="requester-nav">
+            <a class="req-nav-link" href="#">Dashboard</a>
+            <a class="req-nav-link" href="#">Explore</a>
+            <a class="req-nav-link" href="#">Messages</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Helpers -->
+      <div class="card">
+        <div class="card-label">Helpers</div>
+        <div class="helpers-title">People ready to support</div>
+
+        <div class="helper-item">
+          <div class="helper-avatar av-orange">AK</div>
+          <div class="helper-info">
+            <div class="helper-name">Ayesha Khan</div>
+            <div class="helper-skills">Figma, UI/UX, HTML/CSS</div>
+          </div>
+          <div class="trust-badge">Trust 100%</div>
+        </div>
+
+        <div class="helper-item">
+          <div class="helper-avatar av-red">HA</div>
+          <div class="helper-info">
+            <div class="helper-name">Hassan Ali</div>
+            <div class="helper-skills">JavaScript, React, Git/GitHub</div>
+          </div>
+          <div class="trust-badge">Trust<br>88%</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
